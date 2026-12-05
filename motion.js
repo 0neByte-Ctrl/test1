@@ -20,7 +20,8 @@
   updateScrollUI();
   topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
 
-  // Replay entrance motion whenever a section leaves and re-enters the viewport.
+  // Replay only after a target has fully left an extended viewport.
+  // The buffer starts the fade before the target reaches the visible edge.
   // With reduced motion, content remains static and fully visible.
   if ('IntersectionObserver' in window) {
     const targets = document.querySelectorAll('.hero-copy, .hero-visual, .card, .feature-copy, .watch-card, .closing, .guide-hero h1, .guide-hero p, .guide-item, .takeaway');
@@ -28,7 +29,7 @@
       if (reduceMotion.matches) { entry.target.classList.remove('is-replaying'); return; }
       if (entry.isIntersecting) entry.target.classList.add('is-replaying');
       else entry.target.classList.remove('is-replaying');
-    }), { threshold: 0.12 });
+    }), { threshold: 0, rootMargin: '80px 0px 80px 0px' });
     targets.forEach(element => replay.observe(element));
     reduceMotion.addEventListener('change', event => {
       if (event.matches) targets.forEach(element => element.classList.remove('is-replaying'));
