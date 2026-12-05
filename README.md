@@ -13,6 +13,7 @@ Extract the complete folder and open `index.html` in your browser. Keep the HTML
 - `content.js`: add, reorder or edit home-page resource cards. Link to a local HTML page in `url`.
 - `styles.css`: common design tokens and styles. Primary orange `#ff6400` and blue `#04315d` are at the top.
 - `site.js`: renders the editable home-page cards.
+- `video.js` and `assets/video-thumbnails/`: locally hosted video previews that open an embedded YouTube player on click. Update each video link, ID, title, and thumbnail together when changing a video. A direct YouTube link remains available below each player.
 - `motion.js`: controls the reading-progress indicator, back-to-top button, repeated scroll-entry effects, and optional pointer-based card motion. Animations respect reduced-motion settings.
 - `assets/first-futures-logo.png`: the supplied logo, cropped to remove excess white space. `assets/first-futures-logo-transparent.png`: transparent-background version used in the footer.
 - `assets/workshop.png`: illustrative AI-generated image; replace with a licensed team photo and update its alt text.
