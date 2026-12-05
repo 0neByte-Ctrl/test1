@@ -1,12 +1,14 @@
 # FIRST Futures — modular website
 
-This is a standalone website prototype. It has not changed or published your existing Google Site.
+FIRST Futures is a social media initiative and career resource hub for students transitioning beyond FIRST Illinois robotics. This standalone site is published separately from the original Google Site.
 
 ## Preview and publish
 Extract the complete folder and open `index.html` in your browser. Keep the HTML pages, CSS, JavaScript and `assets` folder together. The guides are local pages; for everyone to access the site, publish the complete folder to a static web host. YouTube videos require an internet connection.
 
 ## Edit the site
-- `index.html`: home page, including the videos and original-site link.
+- `index.html`: home page, including the initiative’s mission, partner information, videos, and original-site link.
+- The social footer is included in each HTML page. Update a social link in all four pages when it changes.
+- `assets/favicon.svg`, `assets/favicon.png`, and `favicon.ico`: transparent career-path favicon files.
 - `discovery.html`, `planning.html`, `action.html`: full, editable guides. Each topic is a separate `article` block; add or rearrange blocks to reorganize a page. Update the “In this guide” anchors if you change topic IDs.
 - `content.js`: add, reorder or edit home-page resource cards. Link to a local HTML page in `url`.
 - `styles.css`: common design tokens and styles. Primary orange `#ff6400` and blue `#04315d` are at the top.
