@@ -20,19 +20,22 @@
   updateScrollUI();
   topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
 
-  // Replay only after a target has fully left an extended viewport.
-  // The buffer starts the fade before the target reaches the visible edge.
-  // With reduced motion, content remains static and fully visible.
+  // Arm a replay only after a target is well outside the viewport, then
+  // reveal it before it reaches the visible edge. Separate buffers prevent
+  // a moving target from repeatedly triggering its own observer.
   if ('IntersectionObserver' in window) {
     const targets = document.querySelectorAll('.hero-copy, .hero-visual, .card, .feature-copy, .watch-card, .closing, .guide-hero h1, .guide-hero p, .guide-item, .takeaway');
-    const replay = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (reduceMotion.matches) { entry.target.classList.remove('is-replaying'); return; }
-      if (entry.isIntersecting) entry.target.classList.add('is-replaying');
-      else entry.target.classList.remove('is-replaying');
-    }), { threshold: 0, rootMargin: '80px 0px 80px 0px' });
-    targets.forEach(element => replay.observe(element));
+    const arm = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!reduceMotion.matches && !entry.isIntersecting && !entry.target.contains(document.activeElement)) {
+        entry.target.classList.add('replay-ready');
+      }
+    }), { threshold: 0, rootMargin: '300px 0px 300px 0px' });
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting || reduceMotion.matches) entry.target.classList.remove('replay-ready');
+    }), { threshold: 0, rootMargin: '100px 0px 100px 0px' });
+    targets.forEach(element => { element.classList.add('replay-target'); arm.observe(element); reveal.observe(element); });
     reduceMotion.addEventListener('change', event => {
-      if (event.matches) targets.forEach(element => element.classList.remove('is-replaying'));
+      if (event.matches) targets.forEach(element => element.classList.remove('replay-ready'));
     });
   }
 
