@@ -12,8 +12,3 @@ for (const item of window.FIRST_FUTURES.pathways) {
   const link=document.createElement('a'); link.className='card-link'; link.href=item.url; link.textContent=`Explore ${item.title} ↗`;
   card.append(top,label,title,desc,list,link); cards.append(card);
 }
-// Reveal only when motion is enabled; content is never hidden if JS fails.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }}), {threshold: .12});
-  document.querySelectorAll('.card, .feature-copy, .closing').forEach(el => {el.classList.add('reveal'); observer.observe(el)});
-}

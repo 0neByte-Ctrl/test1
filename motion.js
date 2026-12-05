@@ -20,6 +20,21 @@
   updateScrollUI();
   topButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
 
+  // Replay entrance motion whenever a section leaves and re-enters the viewport.
+  // With reduced motion, content remains static and fully visible.
+  if ('IntersectionObserver' in window) {
+    const targets = document.querySelectorAll('.hero-copy, .hero-visual, .card, .feature-copy, .watch-card, .closing, .guide-hero h1, .guide-hero p, .guide-item, .takeaway');
+    const replay = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (reduceMotion.matches) { entry.target.classList.remove('is-replaying'); return; }
+      if (entry.isIntersecting) entry.target.classList.add('is-replaying');
+      else entry.target.classList.remove('is-replaying');
+    }), { threshold: 0.12 });
+    targets.forEach(element => replay.observe(element));
+    reduceMotion.addEventListener('change', event => {
+      if (event.matches) targets.forEach(element => element.classList.remove('is-replaying'));
+    });
+  }
+
   // Gently tilt a resource card toward the pointer on fine-pointer devices only.
   // Touch and keyboard interaction stay unchanged; reduced motion disables tilt.
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
