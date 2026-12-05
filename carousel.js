@@ -22,7 +22,7 @@
   };
   const restart = () => {
     clearInterval(timer); timer = null;
-    if (playing && !hovering && !focused && !document.hidden) timer = setInterval(() => { current = (current + 1) % slides.length; update(); }, 5000);
+    if (playing && !hovering && !focused && !document.hidden) timer = setInterval(() => { current = (current + 1) % slides.length; update(); }, 3000);
   };
   const move = delta => { current = (current + delta + slides.length) % slides.length; update(); restart(); };
   prev.addEventListener('click', () => move(-1));

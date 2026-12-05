@@ -29,5 +29,9 @@
 /* Replay entrance motion when a visitor scrolls away and returns. */
 .hero-copy,.hero-visual,.guide-hero h1,.guide-hero p,.image-tag{animation:none}
 .is-replaying,.guide-hero h1.is-replaying,.guide-hero p.is-replaying{animation:replay-enter .65s ease-out}
-@keyframes replay-enter{from{opacity:.55}to{opacity:1}}
+@keyframes replay-enter{0%,100%{opacity:1}50%{opacity:.9}}
 @media(prefers-reduced-motion:reduce){.is-replaying{animation:none!important}}
+
+/* Make each resource card one large, keyboard-accessible link target. */
+.card{position:relative}
+.card-link::after{content:"";position:absolute;inset:0}
